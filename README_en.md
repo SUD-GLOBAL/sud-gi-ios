@@ -8,7 +8,7 @@ SUDGI 3.x requires iOS 15.0 or later. The package manifest requires Swift tools 
 
 1. In Xcode, choose **File > Add Package Dependencies…** and enter `https://github.com/SUD-GLOBAL/sud-gi-ios.git`.
 2. Set **Dependency Rule** to **Exact Version**, enter `3.0.0`, and click **Add Package**.
-3. Add the `SUDGI` product to your app target. SwiftPM adds `SUDCoreKit` and `SUDReport` from `sud-core-ios` and integrates the MP3 encoding frameworks.
+3. Add the `SUDGI` product to your app target. SwiftPM adds `SUDCoreKit` and `SUDReport` from `sud-core-ios`.
 
 In Swift, import the module.
 
