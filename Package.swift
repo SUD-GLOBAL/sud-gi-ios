@@ -3,12 +3,19 @@ import PackageDescription
 
 let package = Package(
     name: "SUDGI",
+    defaultLocalization: "en",
     platforms: [.iOS(.v15)],
     products: [
-        .library(name: "SUDGI", targets: ["SUDGIIntegration"])
+        .library(name: "SUDGI", targets: ["SUDGIIntegration"]),
+        .library(
+            name: "SUDOPWrappedClientKit",
+            targets: ["SUDOPWrappedClientKit", "SUDGIIntegration"]
+        )
     ],
     dependencies: [
-        .package(url: "https://github.com/SUD-GLOBAL/sud-core-ios.git", exact: "3.0.0")
+        .package(url: "https://github.com/SUD-GLOBAL/sud-core-ios.git", exact: "3.0.0"),
+        .package(url: "https://github.com/CoderMJLee/MJExtension.git", .upToNextMinor(from: "3.4.1")),
+        .package(url: "https://github.com/SDWebImage/SDWebImage.git", from: "5.12.2")
     ],
     targets: [
         .target(
@@ -19,6 +26,36 @@ let package = Package(
                 "shine",
                 .product(name: "SUDCore", package: "sud-core-ios")
             ]
+        ),
+        .target(
+            name: "SUDOPWrappedClientKit",
+            dependencies: [
+                "SUDGI",
+                .product(name: "MJExtension", package: "MJExtension"),
+                .product(name: "SDWebImage", package: "SDWebImage"),
+                "Masonry"
+            ],
+            path: "Sources/SUDOPWrappedClientKit",
+            exclude: ["LICENSE"],
+            resources: [.process("Resource")],
+            publicHeadersPath: ".",
+            cSettings: [
+                .headerSearchPath("Common"),
+                .headerSearchPath("Common/Model"),
+                .headerSearchPath("Comonents/ActionSheet"),
+                .headerSearchPath("Comonents/Modal"),
+                .headerSearchPath("Comonents/Preview"),
+                .headerSearchPath("Comonents/Toast"),
+                .headerSearchPath("Comonents/Video"),
+                .headerSearchPath("Helper")
+            ]
+        ),
+        .target(
+            name: "Masonry",
+            path: "ThirdParty/Masonry",
+            exclude: ["LICENSE"],
+            sources: ["Masonry"],
+            publicHeadersPath: "."
         ),
         .binaryTarget(
             name: "SUDGI",

@@ -22,6 +22,12 @@ import SUDGI
 #import <SUDGI/SUDGI.h>
 ```
 
+### SUDOPWrappedClientKit
+
+在 Xcode 中添加同一个 `sud-gi-ios` 仓库，将依赖规则设为 **Exact Version**，输入 `3.0.0`，然后选择 `SUDOPWrappedClientKit` 产品。使用本地源码时，选择 **Add Local…** 并指向 `sud-gi-ios` 根目录。
+
+包装层会自动引入 `SUDGI`、`SUDCoreKit` 和 `SUDReport`。Swift 中使用 `import SUDOPWrappedClientKit`，Objective-C 中使用 `@import SUDOPWrappedClientKit;`。
+
 ## 通过 CocoaPods 安装
 
 在 `Podfile` 中声明 `SUDGI` 依赖。

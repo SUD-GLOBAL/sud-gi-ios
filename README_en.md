@@ -22,6 +22,12 @@ In Objective-C, import the umbrella header.
 #import <SUDGI/SUDGI.h>
 ```
 
+### SUDOPWrappedClientKit
+
+Add the same `sud-gi-ios` repository in Xcode, set the dependency rule to **Exact Version**, enter `3.0.0`, and select the `SUDOPWrappedClientKit` product. For a local checkout, choose **Add Local…** and select the `sud-gi-ios` root directory.
+
+The wrapper brings in `SUDGI`, `SUDCoreKit`, and `SUDReport`. Use `import SUDOPWrappedClientKit` in Swift or `@import SUDOPWrappedClientKit;` in Objective-C.
+
 ## Install with CocoaPods
 
 Add the dependency to your `Podfile`.
