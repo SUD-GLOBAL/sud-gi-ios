@@ -1,22 +1,22 @@
 # SUDGI iOS SDK
 
-[English](README_en.md)
+[简体中文](README_zh.md)
 
-## 通过 Swift Package Manager 安装
+## Install with Swift Package Manager
 
-SUDGI 3.x 要求 iOS 15.0 或更高版本。包清单要求 Swift 工具版本 5.6 或更高。支持 arm64 真机和 arm64、x86_64 模拟器。
+SUDGI 3.x requires iOS 15.0 or later. The package manifest requires Swift tools 5.6 or later. The SDK supports arm64 devices and simulators on arm64 and x86_64.
 
-1. 在 Xcode 中选择 **File > Add Package Dependencies…**，输入 `https://github.com/SUD-GLOBAL/sud-gi-ios.git`。
-2. 将 **Dependency Rule** 设为 **Exact Version**，输入 `3.0.0`，然后点击 **Add Package**。
-3. 将 `SUDGI` 产品添加到 App Target。SwiftPM 会从 `sud-core-ios` 自动引入 `SUDCoreKit` 和 `SUDReport`。
+1. In Xcode, choose **File > Add Package Dependencies…** and enter `https://github.com/SUD-GLOBAL/sud-gi-ios.git`.
+2. Set **Dependency Rule** to **Exact Version**, enter `3.0.0`, and click **Add Package**.
+3. Add the `SUDGI` product to your app target. SwiftPM adds `SUDCoreKit` and `SUDReport` from `sud-core-ios`.
 
-在 Swift 文件中导入 `SUDGI`。
+In Swift, import the module.
 
 ```swift
 import SUDGI
 ```
 
-在 Objective-C 文件中导入公开头文件。
+In Objective-C, import the umbrella header.
 
 ```objc
 #import <SUDGI/SUDGI.h>
@@ -24,16 +24,16 @@ import SUDGI
 
 ### SUDOPWrappedClientKit
 
-在 Xcode 中添加同一个 `sud-gi-ios` 仓库，将依赖规则设为 **Exact Version**，输入 `3.0.0`，然后选择 `SUDOPWrappedClientKit` 产品。使用本地源码时，选择 **Add Local…** 并指向 `sud-gi-ios` 根目录。
+Add the same `sud-gi-ios` repository in Xcode, set the dependency rule to **Exact Version**, enter `3.0.0`, and select the `SUDOPWrappedClientKit` product. For a local checkout, choose **Add Local…** and select the `sud-gi-ios` root directory.
 
-包装层会自动引入 `SUDGI`、`SUDCoreKit` 和 `SUDReport`。Swift 中使用 `import SUDOPWrappedClientKit`，Objective-C 中使用 `@import SUDOPWrappedClientKit;`。
+The wrapper brings in `SUDGI`, `SUDCoreKit`, and `SUDReport`. Use `import SUDOPWrappedClientKit` in Swift or `@import SUDOPWrappedClientKit;` in Objective-C.
 
-## 通过 CocoaPods 安装
+## Install with CocoaPods
 
-在 `Podfile` 中声明 `SUDGI` 依赖。
+Add the dependency to your `Podfile`.
 
 ```ruby
 pod 'SUDGI', '3.0.0'
 ```
 
-随后运行 `pod install`。
+Then run `pod install`.
