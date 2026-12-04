@@ -13,7 +13,7 @@ let package = Package(
         )
     ],
     dependencies: [
-        .package(url: "https://github.com/SUD-GLOBAL/sud-core-ios.git", exact: "3.0.0"),
+        .package(url: "https://github.com/SUD-GLOBAL/sud-core-ios.git", exact: "3.1.0"),
         .package(url: "https://github.com/CoderMJLee/MJExtension.git", .upToNextMinor(from: "3.4.1")),
         .package(url: "https://github.com/SDWebImage/SDWebImage.git", from: "5.12.2")
     ],
