@@ -40,3 +40,16 @@ pod 'SUDGI', '3.1.0'
 ```
 
 Then run `pod install --repo-update`.
+
+## QuickStart
+
+See [Hello-SUD-OpenPaaS-iOS](https://github.com/SudTechnology/Hello-SUD-OpenPaaS-iOS) for a working integration sample and the host callbacks. For local SDK integration, download the original ZIPs from the [3.1.0 release](https://github.com/SUD-GLOBAL/sud-gi-ios/releases/tag/3.1.0) and follow the sample README to place the artifacts in `project/SUDSDK/` and select the local Pod dependencies. The bundled QuickStart uses CocoaPods:
+
+```bash
+git clone https://github.com/SudTechnology/Hello-SUD-OpenPaaS-iOS.git
+cd Hello-SUD-OpenPaaS-iOS/project/Example/QuickStart
+pod install --repo-update
+open QuickStart.xcworkspace
+```
+
+Select the `QuickStart` scheme and run on an iOS 15.0+ simulator or device. Configure your development team and signing for a device build.

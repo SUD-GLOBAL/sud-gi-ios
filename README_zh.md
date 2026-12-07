@@ -40,3 +40,16 @@ pod 'SUDGI', '3.1.0'
 ```
 
 随后运行 `pod install --repo-update`。
+
+## QuickStart 集成指引
+
+可参考 [Hello-SUD-OpenPaaS-iOS](https://github.com/SudTechnology/Hello-SUD-OpenPaaS-iOS) 的完整集成示例及宿主回调。需要本地引用 SDK 时，可从 [3.1.0 Release](https://github.com/SUD-GLOBAL/sud-gi-ios/releases/tag/3.1.0) 下载原始 ZIP，按示例 README 将产物放到 `project/SUDSDK/` 并切换为本地 Pod 依赖。仓库内的 QuickStart 使用 CocoaPods：
+
+```bash
+git clone https://github.com/SudTechnology/Hello-SUD-OpenPaaS-iOS.git
+cd Hello-SUD-OpenPaaS-iOS/project/Example/QuickStart
+pod install --repo-update
+open QuickStart.xcworkspace
+```
+
+在 Xcode 中选择 `QuickStart` Scheme，使用 iOS 15.0 及以上的模拟器或真机运行；真机运行前配置自己的开发团队和签名。
