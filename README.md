@@ -41,6 +41,12 @@ pod 'SUDGI', '3.1.0'
 
 Then run `pod install --repo-update`.
 
+## Pro SDK
+
+Use [sud-gi-ios-pro](https://github.com/SUD-GLOBAL/sud-gi-ios-pro) for SDK build `3.1.0.1501-pro`. With SPM, select Exact Version `3.1.0` and the `SUDGI-pro` or `SUDOPWrappedClientKit-pro` product. With CocoaPods, replace the standard SDK declaration with `pod 'SUDGI-pro', '3.1.0'` using the sources above.
+
+The Pro SDK imports as `SUDGI`. Choose standard or Pro per app target. This Pro build supports arm64 devices and x86_64 simulators; for SPM simulator builds, exclude arm64 and use an x86_64-capable simulator runtime. Its CocoaPods specification already applies the simulator exclusion.
+
 ## QuickStart
 
 See [Hello-SUD-OpenPaaS-iOS](https://github.com/SudTechnology/Hello-SUD-OpenPaaS-iOS) for a working integration sample and the host callbacks. For local SDK integration, download the original ZIPs from the [3.1.0 release](https://github.com/SUD-GLOBAL/sud-gi-ios/releases/tag/3.1.0) and follow the sample README to place the artifacts in `project/SUDSDK/` and select the local Pod dependencies. The bundled QuickStart uses CocoaPods:

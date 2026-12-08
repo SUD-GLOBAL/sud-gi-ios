@@ -41,6 +41,12 @@ pod 'SUDGI', '3.1.0'
 
 随后运行 `pod install --repo-update`。
 
+## Pro 版本
+
+SDK 构建 `3.1.0.1501-pro` 通过独立仓库 [sud-gi-ios-pro](https://github.com/SUD-GLOBAL/sud-gi-ios-pro) 交付。SPM 使用 Exact Version `3.1.0`，选择 `SUDGI-pro` 或 `SUDOPWrappedClientKit-pro` 产品；CocoaPods 使用上述源，并将标准版 SDK 声明替换为 `pod 'SUDGI-pro', '3.1.0'`。
+
+Pro 的导入模块名仍为 `SUDGI`，每个 App target 选择标准版或 Pro 中的一套。本次 Pro 支持 arm64 真机和 x86_64 模拟器；SPM 模拟器构建需排除 arm64，并选择支持 x86_64 的运行时。CocoaPods 规格已配置模拟器架构排除。
+
 ## QuickStart 集成指引
 
 可参考 [Hello-SUD-OpenPaaS-iOS](https://github.com/SudTechnology/Hello-SUD-OpenPaaS-iOS) 的完整集成示例及宿主回调。需要本地引用 SDK 时，可从 [3.1.0 Release](https://github.com/SUD-GLOBAL/sud-gi-ios/releases/tag/3.1.0) 下载原始 ZIP，按示例 README 将产物放到 `project/SUDSDK/` 并切换为本地 Pod 依赖。仓库内的 QuickStart 使用 CocoaPods：
